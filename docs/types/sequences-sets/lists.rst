@@ -6,9 +6,9 @@ Kollektion von Objekten. Anders als Listen in vielen anderen Sprachen können
 Python-Listen jedoch verschiedene Arten von Elementen enthalten; ein
 Listenelement kann ein beliebiges Python-Objekt sein, darunter
 :doc:`../strings/index`, :doc:`tuples`, :doc:`lists`, :doc:`../dicts`,
-:doc:`../../functions/index`, :doc:`../../save-data/files` und jede Art von
-:doc:`../numbers/index`. Ihr erstellt eine Liste, indem ihr kein oder durch Komma
-getrennte Elemente in eckige Klammern einschließt, etwa so:
+:doc:`../../functions/index`, :doc:`../../save-data/files-directories` und jede
+Art von :doc:`../numbers/index`. Ihr erstellt eine Liste, indem ihr kein oder
+durch Komma getrennte Elemente in eckige Klammern einschließt, etwa so:
 
 .. code-block:: python
    :linenos:
@@ -405,6 +405,29 @@ zu einem Fehler:
      File "<stdin>", line 1, in <module>
    TypeError: '>' not supported between instances of 'str' and 'int'
 
+Auch eine leere Liste führt zu einem Traceback:
+
+.. code-block:: pycon
+   :class: bad
+
+   >>> empty_list = []
+   >>> min(empty_list)
+   Traceback (most recent call last):
+     File "<python-input-12>", line 1, in <module>
+       min(empty_list)
+       ~~~^^^^^^^^^^^^
+   ValueError: min() iterable argument is empty
+
+Ihr könnt dies mit einer :doc:`Exception <../../control-flow/exceptions>`
+verhindern, einfacher ist jedoch, einen Standardwert anzugeben:
+
+
+.. code-block:: pycon
+   :class: good
+
+   >>> min(empty_list, default="")
+   ''
+
 Beim Vergleich komplexer Objekte werden die Teillisten zuerst nach dem ersten
 Element und dann nach dem zweiten Element :abbr:`usw. (und so weiter)`
 analysiert.
@@ -412,8 +435,8 @@ analysiert.
 .. code-block:: pycon
 
    >>> ll = [[1.0, 1.1], [1.0, 1.1, 1.2], [0.9, 1.3]]
-   >>> max(ll)
-   [1.0, 1.1, 1.2]
+   >>> min(ll, default=[])
+   [0.9, 1.3]
 
 Suche in einer Liste
 ~~~~~~~~~~~~~~~~~~~~
